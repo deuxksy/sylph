@@ -6,10 +6,8 @@ CONFIG_FILE="${SCRIPT_DIR}/../aperture/config.json"
 ENV_FILE="${ENV_FILE:-${SCRIPT_DIR}/../.env}"
 APERTURE_HOST="${APERTURE_HOST:-ai.bun-bull.ts.net}"
 APERTURE_URL="http://${APERTURE_HOST}/api/config"
-KUBE_CONTEXT="${KUBE_CONTEXT:-orbstack}"
-LITELLM_NAMESPACE="${LITELLM_NAMESPACE:-lllm}"
-LITELLM_SECRET_NAME="${LITELLM_SECRET_NAME:-litellm-secrets}"
 
+# LiteLLM provider는 인증 없이 tailnet에만 노출된다. key는 있을 때만 넣는다.
 if [ -z "${LITELLM_API_KEY:-}" ] && [ -f "$ENV_FILE" ]; then
     LITELLM_API_KEY=$(sed -n 's/^LITELLM_API_KEY=//p' "$ENV_FILE" | tail -n 1)
 fi
@@ -20,16 +18,6 @@ fi
 
 if [ -z "${DEEPSEEK_API_KEY:-}" ] && [ -f "$ENV_FILE" ]; then
     DEEPSEEK_API_KEY=$(sed -n 's/^DEEPSEEK_API_KEY=//p' "$ENV_FILE" | tail -n 1)
-fi
-
-if [ -z "${LITELLM_API_KEY:-}" ]; then
-    LITELLM_API_KEY=$(kubectl --context "$KUBE_CONTEXT" get secret "$LITELLM_SECRET_NAME" \
-        -n "$LITELLM_NAMESPACE" -o jsonpath='{.data.LITELLM_MASTER_KEY}' | base64 -d)
-fi
-
-if [ -z "$LITELLM_API_KEY" ]; then
-    echo "Error: LiteLLM API key is empty"
-    exit 1
 fi
 
 export LITELLM_API_KEY
@@ -49,24 +37,35 @@ else
     exit 1
 fi
 
-echo "Fetching current hash..."
-CURRENT_HASH=$(curl -s "$APERTURE_URL" | python3 -c "import sys,json; print(json.load(sys.stdin)['hash'])")
-echo "Current hash: $CURRENT_HASH"
+echo "Fetching current config..."
+APERTURE_CURRENT=$(curl -s "$APERTURE_URL")
+export APERTURE_CURRENT
+echo "Current hash: $(printf '%s' "$APERTURE_CURRENT" | python3 -c "import sys,json; print(json.load(sys.stdin)['hash'])")"
 
 echo "Applying config to Aperture ($APERTURE_URL)..."
 PAYLOAD=$(python3 -c "
 import json
 import os
 
+current = json.loads(os.environ['APERTURE_CURRENT'])
+live = current.get('config')
+live = json.loads(live) if isinstance(live, str) else (live or {})
+
 config = json.load(open('$CONFIG_FILE'))
-config['providers']['LiteLLM']['apikey'] = os.environ['LITELLM_API_KEY']
+if os.environ.get('LITELLM_API_KEY'):
+    config['providers']['LiteLLM']['apikey'] = os.environ['LITELLM_API_KEY']
 if os.environ.get('KIMI_API_KEY'):
     config['providers']['KiMi-Cloud-Anthropic']['apikey'] = os.environ['KIMI_API_KEY']
     config['providers']['KiMi-Cloud-OpenAI']['apikey'] = os.environ['KIMI_API_KEY']
 if os.environ.get('DEEPSEEK_API_KEY'):
     config['providers']['DeepSeek-Cloud-Anthropic']['apikey'] = os.environ['DEEPSEEK_API_KEY']
     config['providers']['DeepSeek-Cloud-OpenAI']['apikey'] = os.environ['DEEPSEEK_API_KEY']
-print(json.dumps({'hash': '$CURRENT_HASH', 'config': json.dumps(config, indent=4)}))
+# config.json에 key가 없는 provider는 live의 key(keyid: 참조)를 지킨다
+for name, provider in config['providers'].items():
+    live_key = (live.get('providers') or {}).get(name, {}).get('apikey')
+    if not provider.get('apikey') and live_key:
+        provider['apikey'] = live_key
+print(json.dumps({'hash': current['hash'], 'config': json.dumps(config, indent=4)}))
 ")
 RESPONSE=$(echo "$PAYLOAD" | curl -s -w "\n%{http_code}" -X PUT "$APERTURE_URL" -d @- -H "Content-Type: application/json")
 HTTP_CODE=$(echo "$RESPONSE" | tail -1)

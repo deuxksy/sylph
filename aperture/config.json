@@ -82,9 +82,9 @@
 			"apikey":     ""
 		},
 		"LiteLLM": {
-			"baseurl": "http://lllm:4000",
+			"baseurl": "http://axiom:4000",
 			"models": [
-				"google/gemma-4-12b-it"
+				"qwen4-35b-a3b"
 			],
 			"authorization": "bearer",
 			"compatibility": {
@@ -93,7 +93,10 @@
 			},
 			"name":       "LiteLLM",
 			"preference": 39,
-			"apikey":     "keyid:p:LiteLLM:sk-l..0516"
+			"apikey":     ""
+		},
+		"aperture": {
+			"disabled": true
 		}
 	},
 	"hooks": {},
