@@ -50,7 +50,7 @@ chmod +x "${TEST_BIN}/kubectl"
 
 LITELLM_API_KEY="test-litellm-key" \
 KIMI_API_KEY="test-kimi-key" \
-TEST_LIVE_CONFIG='{"providers":{"Alibaba-Cloud-OpenAI":{"apikey":"keyid:alibaba-live"},"LiteLLM":{"apikey":"keyid:litellm-live"}}}' \
+TEST_LIVE_CONFIG='{"providers":{"Alibaba-Cloud-OpenAI":{"apikey":"keyid:alibaba-live"},"LiteLLM":{"apikey":"keyid:litellm-live"},"omlx":{"apikey":"keyid:omlx-live"}}}' \
 TEST_CAPTURE_FILE="$CAPTURE_FILE" \
 PATH="${TEST_BIN}:${PATH}" \
 APERTURE_HOST="test-aperture" \
@@ -69,14 +69,16 @@ assert "KiMi-Cloud-Anthropic" not in providers
 assert "KiMi-Cloud-OpenAI" not in providers
 assert providers["DeepSeek-Cloud-Anthropic"]["disabled"] is True
 assert providers["DeepSeek-Cloud-OpenAI"]["disabled"] is True
-assert providers["LiteLLM"]["auth_mode"] == "none"
-assert not providers["LiteLLM"].get("apikey")
+assert "LiteLLM" not in providers
+assert providers["omlx"]["name"] == "omlx"
+assert providers["omlx"]["auth_mode"] == "none"
+assert not providers["omlx"].get("apikey")
 PY
 
-echo "PASS: removes Kimi and Alibaba, disables DeepSeek, and sends no LiteLLM key"
+echo "PASS: removes Kimi and Alibaba, disables DeepSeek, and sends no omlx key"
 
 if [ -e "${TEST_BIN}/kubectl-called" ]; then
-    echo "FAIL: LiteLLM must not read the Kubernetes Secret"
+    echo "FAIL: omlx must not read the Kubernetes Secret"
     exit 1
 fi
 

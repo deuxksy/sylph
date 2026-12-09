@@ -36,7 +36,7 @@
 			"preference": 58,
 			"apikey":     "keyid:p:DeepSeek-Cloud-OpenAI:sk-a..bdd1"
 		},
-		"LiteLLM": {
+		"omlx": {
 			"baseurl": "http://axiom:4000",
 			"models": [
 				"qwen4-35b-a3b"
@@ -46,7 +46,7 @@
 				"openai_chat":      true,
 				"openai_responses": false
 			},
-			"name":       "LiteLLM",
+			"name":       "omlx",
 			"preference": 39
 		},
 		"aperture": {
