@@ -10,16 +10,11 @@
 		"tag:k8s":          	["tag:k8s-operator"],
 		"tag:k8s-operator": 	["group:member", "group:develop", "group:admin", "autogroup:admin"],
 		"tag:mobile":   		["group:member", "group:develop", "group:admin", "autogroup:admin"],
-		"tag:ios":          	["group:member", "group:develop", "group:admin", "autogroup:admin"],
 		"tag:android":      	["group:member", "group:develop", "group:admin", "autogroup:admin"],
 		"tag:network":  		["group:member", "group:develop", "group:admin", "autogroup:admin"],
-		"tag:pc":       		["group:member", "group:develop", "group:admin", "autogroup:admin"],
 		"tag:windows":      	["group:member", "group:develop", "group:admin", "autogroup:admin"],
-		"tag:mac":       		["group:member", "group:develop", "group:admin", "autogroup:admin"],
-		"tag:linux":       		["group:member", "group:develop", "group:admin", "autogroup:admin"],
 		"tag:ai":       		["group:member", "group:develop", "group:admin", "autogroup:admin"],
 		"tag:kyolim":   		["group:member", "group:develop", "group:admin", "autogroup:admin"],
-		"tag:oci":   	    	["group:member", "group:develop", "group:admin", "autogroup:admin"],
 	},
 
 	"nodeAttrs": [
@@ -36,8 +31,8 @@
 			"attr":   ["funnel"],
 		},
 		{
-			// tag:linux 서버와 tag:pc/mobile 클라이언트로부터 파일을 받을 수 있게 허용
-			"target": ["tag:linux", "tag:pc", "tag:mobile", "tag:oci"],
+			// tag:mobile 클라이언트 파일 공유 허용
+			"target": ["tag:mobile"],
 			"attr":   ["tailscale.com/cap/file-sharing"],
 		},
 	],
@@ -54,6 +49,12 @@
 			"action": "accept",
 			"src":    ["*"],
 			"dst":    ["*:*"],
+		},
+		// Exit Node 인터넷 라우팅 허용
+		{
+			"action": "accept",
+			"src":    ["*"],
+			"dst":    ["autogroup:internet:*"],
 		},
 	],
 

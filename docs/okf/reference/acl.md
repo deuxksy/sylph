@@ -1,7 +1,7 @@
 # Tailscale ACL 문서
 
-> 자동 생성일: 2026-11-22 14:32:44 +0900
-> 커밋: `fd5998d` (Crong)
+> 자동 생성일: 2026-12-10 01:42:57 +0900
+> 커밋: `621fd9c` (Crong)
 
 ---
 
@@ -27,16 +27,11 @@
 | `tag:k8s` | tag:k8s-operator |
 | `tag:k8s-operator` | group:member, group:develop, group:admin, autogroup:admin |
 | `tag:mobile` | group:member, group:develop, group:admin, autogroup:admin |
-| `tag:ios` | group:member, group:develop, group:admin, autogroup:admin |
 | `tag:android` | group:member, group:develop, group:admin, autogroup:admin |
 | `tag:network` | group:member, group:develop, group:admin, autogroup:admin |
-| `tag:pc` | group:member, group:develop, group:admin, autogroup:admin |
 | `tag:windows` | group:member, group:develop, group:admin, autogroup:admin |
-| `tag:mac` | group:member, group:develop, group:admin, autogroup:admin |
-| `tag:linux` | group:member, group:develop, group:admin, autogroup:admin |
 | `tag:ai` | group:member, group:develop, group:admin, autogroup:admin |
 | `tag:kyolim` | group:member, group:develop, group:admin, autogroup:admin |
-| `tag:oci` | group:member, group:develop, group:admin, autogroup:admin |
 
 
 ## 🔐 ACL 규칙
@@ -45,6 +40,7 @@
 |------|------|------|
 | `*` | `tag:ai:*` | accept |
 | `*` | `*:*` | accept |
+| `*` | `autogroup:internet:*` | accept |
 
 
 ## 🔑 SSH 규칙
@@ -69,16 +65,11 @@ graph TB
         T-ai["tag:ai"]
         T-android["tag:android"]
         T-https["tag:https"]
-        T-ios["tag:ios"]
         T-k8s["tag:k8s"]
         T-k8s-operator["tag:k8s-operator"]
         T-kyolim["tag:kyolim"]
-        T-linux["tag:linux"]
-        T-mac["tag:mac"]
         T-mobile["tag:mobile"]
         T-network["tag:network"]
-        T-oci["tag:oci"]
-        T-pc["tag:pc"]
         T-windows["tag:windows"]
     end
 
@@ -95,10 +86,6 @@ graph TB
     G-develop -->|소유| T-mobile
     G-admin -->|소유| T-mobile
     auto-autogroup:admin["autogroup:admin"] -->|소유| T-mobile
-    G-member -->|소유| T-ios
-    G-develop -->|소유| T-ios
-    G-admin -->|소유| T-ios
-    auto-autogroup:admin["autogroup:admin"] -->|소유| T-ios
     G-member -->|소유| T-android
     G-develop -->|소유| T-android
     G-admin -->|소유| T-android
@@ -107,22 +94,10 @@ graph TB
     G-develop -->|소유| T-network
     G-admin -->|소유| T-network
     auto-autogroup:admin["autogroup:admin"] -->|소유| T-network
-    G-member -->|소유| T-pc
-    G-develop -->|소유| T-pc
-    G-admin -->|소유| T-pc
-    auto-autogroup:admin["autogroup:admin"] -->|소유| T-pc
     G-member -->|소유| T-windows
     G-develop -->|소유| T-windows
     G-admin -->|소유| T-windows
     auto-autogroup:admin["autogroup:admin"] -->|소유| T-windows
-    G-member -->|소유| T-mac
-    G-develop -->|소유| T-mac
-    G-admin -->|소유| T-mac
-    auto-autogroup:admin["autogroup:admin"] -->|소유| T-mac
-    G-member -->|소유| T-linux
-    G-develop -->|소유| T-linux
-    G-admin -->|소유| T-linux
-    auto-autogroup:admin["autogroup:admin"] -->|소유| T-linux
     G-member -->|소유| T-ai
     G-develop -->|소유| T-ai
     G-admin -->|소유| T-ai
@@ -131,16 +106,12 @@ graph TB
     G-develop -->|소유| T-kyolim
     G-admin -->|소유| T-kyolim
     auto-autogroup:admin["autogroup:admin"] -->|소유| T-kyolim
-    G-member -->|소유| T-oci
-    G-develop -->|소유| T-oci
-    G-admin -->|소유| T-oci
-    auto-autogroup:admin["autogroup:admin"] -->|소유| T-oci
 
     classDef groupStyle fill:#e1f5fe,stroke:#01579b
     classDef tagStyle fill:#f3e5f5,stroke:#4a148c
 
     class G-admin G-member G-develop  groupStyle
-    class T-ai T-android T-https T-ios T-k8s T-k8s-operator T-kyolim T-linux T-mac T-mobile T-network T-oci T-pc T-windows  tagStyle
+    class T-ai T-android T-https T-k8s T-k8s-operator T-kyolim T-mobile T-network T-windows  tagStyle
 ```
 
 
