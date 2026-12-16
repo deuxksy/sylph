@@ -1,7 +1,7 @@
 # Tailscale ACL 문서
 
-> 자동 생성일: 2026-12-10 01:42:57 +0900
-> 커밋: `621fd9c` (Crong)
+> 자동 생성일: 2026-12-16 23:42:38 +0900
+> 커밋: `52d67e1` (Crong)
 
 ---
 
@@ -24,8 +24,6 @@
 | 태그 | 소유자 |
 |------|--------|
 | `tag:https` | group:member, group:develop, group:admin, autogroup:admin |
-| `tag:k8s` | tag:k8s-operator |
-| `tag:k8s-operator` | group:member, group:develop, group:admin, autogroup:admin |
 | `tag:mobile` | group:member, group:develop, group:admin, autogroup:admin |
 | `tag:android` | group:member, group:develop, group:admin, autogroup:admin |
 | `tag:network` | group:member, group:develop, group:admin, autogroup:admin |
@@ -65,8 +63,6 @@ graph TB
         T-ai["tag:ai"]
         T-android["tag:android"]
         T-https["tag:https"]
-        T-k8s["tag:k8s"]
-        T-k8s-operator["tag:k8s-operator"]
         T-kyolim["tag:kyolim"]
         T-mobile["tag:mobile"]
         T-network["tag:network"]
@@ -77,11 +73,6 @@ graph TB
     G-develop -->|소유| T-https
     G-admin -->|소유| T-https
     auto-autogroup:admin["autogroup:admin"] -->|소유| T-https
-    auto-tag:k8s-operator["tag:k8s-operator"] -->|소유| T-k8s
-    G-member -->|소유| T-k8s-operator
-    G-develop -->|소유| T-k8s-operator
-    G-admin -->|소유| T-k8s-operator
-    auto-autogroup:admin["autogroup:admin"] -->|소유| T-k8s-operator
     G-member -->|소유| T-mobile
     G-develop -->|소유| T-mobile
     G-admin -->|소유| T-mobile
@@ -111,7 +102,7 @@ graph TB
     classDef tagStyle fill:#f3e5f5,stroke:#4a148c
 
     class G-admin G-member G-develop  groupStyle
-    class T-ai T-android T-https T-k8s T-k8s-operator T-kyolim T-mobile T-network T-windows  tagStyle
+    class T-ai T-android T-https T-kyolim T-mobile T-network T-windows  tagStyle
 ```
 
 
