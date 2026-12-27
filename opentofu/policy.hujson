@@ -15,9 +15,14 @@
 		"tag:kyolim":   		["group:member", "group:develop", "group:admin", "autogroup:admin"],
 	},
 
+		// admin 소유 노드가 광고하는 Exit Node를 관리 콘솔 승인 없이 자동 승인
+	"autoApprovers": {
+		"exitNode": ["group:admin"],
+	},
+
 	"nodeAttrs": [
 		{
-			"target": ["tag:https"],
+			"target": ["tag:https", "group:admin"],
 			"attr": [
 				"funnel",
 				// 인터넷 사용자에게 오직 443 포트만 노출하도록 하드웨어 레벨에서 제한
@@ -25,7 +30,7 @@
 			],
 		},
 		{
-			"target": ["tag:https"],
+			"target": ["tag:https", "group:admin"],
 			"attr":   ["funnel"],
 		},
 		{
